@@ -1,0 +1,56 @@
+//1. Exam0952
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+
+int main(int argc, char *argv[]) {
+    char *names[3] = { "Onion", "Carrot", "Potato" };
+    int price[3], number[3], sub[3];
+    int total = 0;
+    int i;
+    FILE *fp = stdout;
+
+    if (argc > 2) {
+        return 1;
+    }
+
+    if (argc == 2) {
+        fp = fopen(argv[1], "r");
+        if (fp != NULL) {
+            char ans;
+            fclose(fp);
+            printf("Overwrite %s? (y/n) : ", argv[1]);
+            scanf(" %c", &ans);
+            if (ans != 'y' && ans != 'Y') {
+                return 0;
+            }
+        }
+        fp = fopen(argv[1], "w");
+        if (fp == NULL) {
+            return 1;
+        }
+    }
+
+    for (i = 0; i < 3; i++) {
+        printf("%-6s (Price)  : ", names[i]);
+        scanf("%d", &price[i]);
+        printf("       (Number) : ");
+        scanf("%d", &number[i]);
+
+        sub[i] = price[i] * number[i];
+        total += sub[i];
+    }
+
+    if (argc == 1) {
+        printf("\n");
+    }
+    for (i = 0; i < 3; i++) {
+        fprintf(fp, "%-6s %2d * %2d = %3d\n", names[i], price[i], number[i], sub[i]);
+    }
+    fprintf(fp, "          total  %3d\n", total);
+
+    if (argc == 2) {
+        fclose(fp);
+    }
+
+    return 0;
+}
