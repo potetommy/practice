@@ -1,4 +1,4 @@
-[2. Exam0961.txt](https://github.com/user-attachments/files/35756631/2.Exam0961.txt)
+
 //2. Exam0961
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
