@@ -3,10 +3,9 @@
 
 int main(int argc, char *argv[]) {
     FILE *fp;
-    long pos[1000];
-    char buf[256];
-    int line_count = 0;
-    int i;
+    long size;
+    int pos;
+    int ch;
 
     if (argc != 2) {
         return 1;
@@ -17,30 +16,23 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
+    fseek(fp, 0, SEEK_END);
+    size = ftell(fp);
+
     while (1) {
-        long current_pos = ftell(fp);
-        if (fgets(buf, sizeof(buf), fp) == NULL) {
+        printf("Input Position from end in %s : ", argv[1]);
+        scanf("%d", &pos);
+
+        if (pos <= 0) {
             break;
         }
-        pos[line_count] = current_pos;
-        line_count++;
-    }
 
-    for (i = line_count - 1; i >= 0; i--) {
-        fseek(fp, pos[i], SEEK_SET);
-        while (fgets(buf, sizeof(buf), fp) != NULL) {
-            int len = 0;
-            printf("%s", buf);
-            while (buf[len] != '\0') {
-                len++;
-            }
-            if (len > 0 && buf[len - 1] == '\n') {
-                break;
-            }
-            if (feof(fp)) {
-                printf("\n");
-                break;
-            }
+        if (pos > size) {
+            printf("Error. Over Character-Count.\n");
+        } else {
+            fseek(fp, -pos, SEEK_END);
+            ch = fgetc(fp);
+            printf("%c\n", ch);
         }
     }
 
